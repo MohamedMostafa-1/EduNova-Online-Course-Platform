@@ -1,0 +1,141 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - EduNova</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TheFirstMVCApp.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="container">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-icon">E</span>
+                    EduNova<span class="brand-dot">.</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Course" asp-action="Index">
+                                Courses
+                            </a>
+                        </li>
+
+                  
+                    </ul>
+
+                    <div class="navbar-actions">
+
+                        @if (Context.Session.GetString("Email") != null)
+                        {
+                            <a class="btn btn-danger-custom"
+                               asp-controller="User"
+                               asp-action="Logout">
+                                Logout
+                                <span>→</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary-custom"
+                               asp-controller="User"
+                               asp-action="Login">
+                                Get Started (Login)
+                                <span>→</span>
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-5">
+                    <a class="footer-brand" asp-controller="Home" asp-action="Index">
+                        <span class="brand-icon">E</span>
+                        EduNova<span class="brand-dot">.</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Learn new skills, build your future, and unlock
+                        your potential with our online learning platform.
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-controller="Course" asp-action="Index">Courses</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <h5>Account</h5>
+                    <ul>
+                        <li><a asp-controller="User" asp-action="Login">Login</a></li>
+                        <li><a asp-controller="User" asp-action="Register">Register</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 EduNova. All rights reserved.</p>
+                <p>Designed for learners, built for success.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

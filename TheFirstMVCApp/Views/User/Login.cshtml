@@ -1,0 +1,56 @@
+﻿@model User
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">✦</div>
+            <h1>Welcome Back</h1>
+            <p>Login to your account to continue</p>
+        </div>
+
+        <form asp-controller="User"
+              asp-action="Login"
+              method="post" id="LgForm">
+
+            <div class="form-group">
+                <label asp-for="Email">Email Address</label>
+                <input asp-for="Email"
+                       type="email"
+                       placeholder="name@example.com"
+                       autocomplete="email" id="LgEmail" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password"
+                       type="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" id="LgPassword" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <p class="error-message">@ViewBag.Error</p>
+
+            <button type="submit" class="login-btn">
+                Sign In <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                Don't have an account?
+                <a asp-controller="User"
+                   asp-action="Register">Create Account</a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

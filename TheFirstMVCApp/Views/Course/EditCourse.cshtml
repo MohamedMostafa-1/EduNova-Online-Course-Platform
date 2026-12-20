@@ -1,0 +1,116 @@
+﻿@model Course
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<section class="add-course-page">
+
+    <div class="add-course-header">
+
+        <a asp-controller="Course"
+           asp-action="Index"
+           class="back-link">
+            ← Back to Courses
+        </a>
+
+        <span class="section-tag">COURSE MANAGEMENT</span>
+
+        <h1>Edit Course<span>.</span></h1>
+
+        <p>Update your course information and keep your content fresh.</p>
+
+    </div>
+
+    <div class="add-course-card">
+
+        <div class="form-card-header">
+
+            <div class="form-icon">✎</div>
+
+            <div>
+                <h2>Update Course Information</h2>
+                <p>Make changes to your course details below.</p>
+            </div>
+
+        </div>
+
+        <form asp-controller="Course"
+              asp-action="EditCourse"
+              method="post">
+
+            <input type="hidden" asp-for="CourseID" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="CourseName">Course Name</label>
+
+                <input asp-for="CourseName"
+                       class="form-control"
+                       placeholder="Enter course name" />
+
+                <span asp-validation-for="CourseName"
+                      class="field-error">
+                </span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="CourseDesc">Course Description</label>
+
+                <textarea asp-for="CourseDesc"
+                          class="form-control course-textarea"
+                          placeholder="Describe your course..."></textarea>
+
+                <span asp-validation-for="CourseDesc"
+                      class="field-error">
+                </span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="CourseImage">Course Image Path</label>
+
+                <input asp-for="CourseImage"
+                       class="form-control"
+                       placeholder="~/Images/Course.jpg" />
+
+                <span asp-validation-for="CourseImage"
+                      class="field-error">
+                </span>
+
+                <small class="input-hint">
+                    Enter the image path inside your wwwroot folder.
+                </small>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a asp-controller="Course"
+                   asp-action="Index"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-course-btn">
+                    <span>✓</span> Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,66 @@
+﻿@model Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<section class="course-details-page">
+
+    <div class="details-header">
+        <a asp-controller="Course"
+           asp-action="Index"
+           class="back-link">
+            ← Back to Courses
+        </a>
+
+        <span class="section-tag">COURSE OVERVIEW</span>
+
+        <h1>Course Details<span>.</span></h1>
+        <p>Explore the course information and start your learning journey.</p>
+    </div>
+
+    <div class="details-card">
+
+        <div class="details-image">
+            <img src="@Url.Content(Model.CourseImage)"
+                 alt="@Model.CourseName" />
+        </div>
+
+        <div class="details-content">
+
+            <span class="details-badge">ONLINE COURSE</span>
+
+            <h2>@Model.CourseName</h2>
+
+            <div class="details-divider"></div>
+
+            <h3>About This Course</h3>
+
+            <p class="details-description">
+                @Model.CourseDesc
+            </p>
+
+            <div class="details-info">
+                <div>
+                    <span>Course ID</span>
+                    <strong>#@Model.CourseID</strong>
+                </div>
+
+                <div>
+                    <span>Course Type</span>
+                    <strong>Online Learning</strong>
+                </div>
+            </div>
+
+            <div class="details-actions">
+                <a asp-controller="Course"
+                   asp-action="Index"
+                   class="details-back-btn">
+                    Back to Courses
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</section>

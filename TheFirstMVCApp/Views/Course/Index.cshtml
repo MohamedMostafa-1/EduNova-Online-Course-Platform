@@ -1,0 +1,116 @@
+﻿@model List<Course>
+
+@{
+    ViewData["Title"] = "Explore Courses";
+    var Role = Context.Session.GetString("Role");
+}
+
+<section class="courses-page">
+
+    <!-- Page Header -->
+    <div class="courses-header">
+
+        <div class="header-content">
+            <span class="section-tag">YOUR LEARNING JOURNEY</span>
+            <h1>Explore Courses<span>.</span></h1>
+            <p>Expand your knowledge. Learn something new every day.</p>
+        </div>
+
+        @if (Role == "Admin")
+        {
+            <a asp-controller="Course"
+               asp-action="AddCourse"
+               class="add-course-btn">
+                <span>+</span> Add New Course
+            </a>
+        }
+
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="courses-grid">
+
+        @foreach (var course in Model)
+        {
+            <div class="course-card">
+
+                <!-- Image -->
+                <div class="course-image">
+
+                    <img src="@Url.Content(course.CourseImage)"
+                         alt="@course.CourseName" />
+
+                    <span class="image-badge">COURSE</span>
+
+                </div>
+
+                <!-- Card Body -->
+                <div class="course-content">
+
+                    <div class="course-category">
+                        <span class="category-dot"></span>
+                        Online Learning
+                    </div>
+
+                    <h3>@course.CourseName</h3>
+
+                    <p class="course-description">
+                        @course.CourseDesc
+                    </p>
+
+                    <!-- Footer -->
+                    <div class="course-footer">
+
+                        @if (Role == "Admin")
+                        {
+                            <a asp-controller="Course"
+                               asp-action="EditCourse"
+                               asp-route-CourseID="@course.CourseID"
+                               class="update-btn">
+                                <span>✎</span> Update
+                            </a>
+
+                            <form asp-controller="Course"
+                                  asp-action="DeleteCourse"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this course?');">
+
+                                <input type="hidden"
+                                       name="CourseID"
+                                       value="@course.CourseID" />
+
+                                <button type="submit" class="delete-btn">
+                                    <span>✕</span> Delete
+                                </button>
+
+                            </form>
+                        }
+
+                        @if (Role == "User" || Role == "Admin")
+                        {
+                            <a asp-controller="Course"
+                               asp-action="Details"
+                               asp-route-CourseID="@course.CourseID"
+                               class="details-btn">
+                                Explore Course <span>→</span>
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-courses">
+            <h3>No Courses Available Yet</h3>
+            <p>New courses will be added soon. Stay tuned!</p>
+        </div>
+    }
+
+</section>

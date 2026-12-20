@@ -1,0 +1,221 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+                <span class="hero-badge">
+                    ✨ Welcome to EduNova
+                </span>
+
+                <h1>
+                    Learn Today,
+                    <span>Lead Tomorrow.</span>
+                </h1>
+
+                <p>
+                    Discover your passion, develop your skills,
+                    and achieve your goals with our online
+                    learning platform.
+                </p>
+
+                <a asp-controller="Course"
+                   asp-action="Index"
+                   class="hero-btn">
+                    Explore Courses →
+                </a>
+
+                <a asp-controller="User"
+                   asp-action="Register"
+                   class="hero-secondary-btn">
+                    Join Us
+                </a>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+                         alt="Students learning together" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- About Section -->
+<section class="about-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>ABOUT US</span>
+            <h2>Welcome to EduNova</h2>
+            <p>
+                We believe that education is the key to a better future.
+                Our platform helps students gain knowledge, develop
+                new skills, and reach their full potential.
+            </p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-card">
+                <div class="about-icon">🎯</div>
+                <h4>Our Mission</h4>
+                <p>
+                    Making quality education accessible
+                    and helping everyone achieve their goals.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">🌟</div>
+                <h4>Our Vision</h4>
+                <p>
+                    Creating a learning community where
+                    knowledge leads to opportunities.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>OUR FEATURES</span>
+            <h2>Why Choose EduNova?</h2>
+            <p>
+                Everything you need to make your learning
+                journey easier and more effective.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h4>Expert Instructors</h4>
+                    <p>
+                        Learn from experienced instructors
+                        who are passionate about teaching.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h4>Quality Courses</h4>
+                    <p>
+                        Explore educational content designed
+                        to improve your knowledge and skills.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h4>Flexible Learning</h4>
+                    <p>
+                        Enjoy a flexible learning experience
+                        that fits your schedule.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h4>Grow Your Skills</h4>
+                    <p>
+                        Build your abilities and prepare
+                        yourself for future opportunities.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- How It Works -->
+<section class="steps-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>HOW IT WORKS</span>
+            <h2>Start Learning in 3 Simple Steps</h2>
+            <p>
+                Your journey to success is easier than you think.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h4>Create Your Account</h4>
+                    <p>
+                        Register and become a member
+                        of our learning community.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h4>Choose Your Course</h4>
+                    <p>
+                        Browse our available courses
+                        and choose what interests you.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h4>Start Learning</h4>
+                    <p>
+                        Enjoy your learning journey
+                        and develop your knowledge.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Call To Action -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Start Your Learning Journey?</h2>
+
+        <p>
+            Join EduNova today and take the first step
+            toward a brighter future.
+        </p>
+
+        <a asp-controller="User"
+           asp-action="Register"
+           class="cta-btn">
+            Get Started Today →
+        </a>
+    </div>
+</section>
